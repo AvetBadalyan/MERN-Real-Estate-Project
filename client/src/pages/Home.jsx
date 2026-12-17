@@ -56,7 +56,7 @@ function ListingSection({
 					</h2>
 				</div>
 				<Link
-					className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-slate-700 hover:text-amber-700 dark:text-slate-300"
+					className="group inline-flex min-h-[2.75rem] items-center gap-2 text-sm font-semibold text-slate-700 hover:text-amber-700 dark:text-slate-300"
 					to={linkTo}
 				>
 					{linkText}
@@ -119,7 +119,7 @@ export default function Home() {
 
 	return (
 		<div className="overflow-hidden bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200">
-			<section className="relative min-h-[540px] px-4 py-10 sm:px-6 lg:min-h-[600px] lg:py-16">
+			<section className="relative min-h-[33.75rem] px-4 py-10 sm:px-6 lg:min-h-[37.5rem] lg:py-16">
 				{/* Real <img> (not a CSS background) so the browser can discover and
 				    prioritize the LCP image. */}
 				<img
@@ -243,7 +243,7 @@ export default function Home() {
 							</div>
 							<Link
 								to="/search?offer=true"
-								className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-slate-700 hover:text-amber-700 dark:text-slate-300"
+								className="group inline-flex min-h-[2.75rem] items-center gap-2 text-sm font-semibold text-slate-700 hover:text-amber-700 dark:text-slate-300"
 							>
 								See all offers
 								<FaArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -260,7 +260,7 @@ export default function Home() {
 														listing.imageUrls?.[0]
 													)}')`,
 												}}
-												className="relative h-[360px] bg-slate-200 bg-cover bg-center dark:bg-slate-700 sm:h-[460px]"
+												className="relative h-[22.5rem] bg-slate-200 bg-cover bg-center dark:bg-slate-700 sm:h-[28.75rem]"
 											>
 												<div className="absolute inset-0 bg-slate-950/35"></div>
 												<div className="absolute bottom-0 left-0 right-0 p-4 text-white sm:p-6">

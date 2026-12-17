@@ -1,7 +1,7 @@
 export default function SkeletonCard() {
 	return (
-		<div className="w-full animate-pulse sm:w-[330px]">
-			<div className="h-[220px] rounded-t-lg bg-slate-200 dark:bg-slate-700" />
+		<div className="w-full animate-pulse sm:w-[20.625rem]">
+			<div className="h-[13.75rem] rounded-t-lg bg-slate-200 dark:bg-slate-700" />
 			<div className="flex flex-col gap-2 rounded-b-lg bg-white p-3 shadow-md dark:bg-slate-800">
 				<div className="h-5 w-3/4 rounded-sm bg-slate-200 dark:bg-slate-700" />
 				<div className="flex items-center gap-1">

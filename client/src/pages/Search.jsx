@@ -166,7 +166,7 @@ export default function Search() {
 
 	return (
 		<div className="flex flex-col md:flex-row">
-			<div className="border-b-2 bg-white px-4 py-6 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:px-6 md:min-h-screen md:w-80 md:border-b-0 md:border-r-2 lg:w-96">
+			<div className="border-b-2 bg-white px-4 py-6 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 sm:px-6 md:min-h-dvh md:w-80 md:border-b-0 md:border-r-2 lg:w-96">
 				<form onSubmit={handleSubmit} className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2 sm:flex-row sm:items-center">
 						<label className="form-label sm:whitespace-nowrap">

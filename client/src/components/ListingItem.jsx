@@ -13,7 +13,7 @@ import {
 
 export default function ListingItem({
 	listing,
-	className = 'w-full sm:w-[330px]',
+	className = 'w-full sm:w-[20.625rem]',
 }) {
 	const { isFavorite, toggleFavorite } = useFavorites()
 	const { isInCompare, toggleCompare } = useCompare()
@@ -80,7 +80,7 @@ export default function ListingItem({
 						alt={name}
 						loading="lazy"
 						onError={handleListingImageError}
-						className="h-[280px] w-full object-cover transition-transform duration-500 group-hover:scale-110 sm:h-[220px]"
+						className="h-[17.5rem] w-full object-cover transition-transform duration-500 group-hover:scale-110 sm:h-[13.75rem]"
 					/>
 					<div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 					{/* Favorite button */}

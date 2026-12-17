@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { useSelector } from 'react-redux'
-import { Navigate, Outlet } from 'react-router-dom'
+import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
 export default function PrivateRoute() {
 	const { currentUser, loading, error } = useSelector(state => state.user)
+	const location = useLocation()
 
 	useEffect(() => {
 		if (error) {
@@ -20,5 +21,14 @@ export default function PrivateRoute() {
 		)
 	}
 
-	return currentUser ? <Outlet /> : <Navigate to="/sign-in" />
+	// Pass current location so AuthForm can redirect back after sign-in.
+	return currentUser ? (
+		<Outlet />
+	) : (
+		<Navigate
+			to="/sign-in"
+			state={{ from: location.pathname + location.search }}
+			replace
+		/>
+	)
 }

@@ -53,7 +53,7 @@ export default function ImageGallery({ images }) {
 
 	if (!safeImages) {
 		return (
-			<div className="relative h-[280px] overflow-hidden sm:h-[420px] lg:h-[500px]">
+			<div className="relative h-[17.5rem] overflow-hidden sm:h-[26.25rem] lg:h-[31.25rem]">
 				<img
 					src={FALLBACK_LISTING_IMAGE}
 					alt="No images available"
@@ -68,7 +68,7 @@ export default function ImageGallery({ images }) {
 			{/* Main Gallery */}
 			<div className="relative">
 				{/* Main Image */}
-				<div className="relative h-[280px] overflow-hidden sm:h-[420px] lg:h-[500px]">
+				<div className="relative h-[17.5rem] overflow-hidden sm:h-[26.25rem] lg:h-[31.25rem]">
 					<img
 						src={getListingImageUrl(safeImages[activeIndex])}
 						alt={`Property image ${activeIndex + 1}`}

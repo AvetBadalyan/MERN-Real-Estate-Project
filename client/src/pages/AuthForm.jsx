@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FaEye, FaEyeSlash } from 'react-icons/fa'
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import OAuth from '../components/OAuth'
 import {
@@ -25,6 +25,9 @@ const AuthForm = ({ isSignUp }) => {
 	const { error, loading } = useSelector(state => state.user)
 	const dispatch = useDispatch()
 	const navigate = useNavigate()
+	const location = useLocation()
+	// If PrivateRoute redirected here, go back to the protected page after sign-in.
+	const from = location.state?.from || '/'
 
 	useEffect(() => {
 		if (error) {
@@ -70,7 +73,7 @@ const AuthForm = ({ isSignUp }) => {
 			} else {
 				dispatch(signInSuccess(data))
 				setFormData(initialFormData)
-				navigate('/')
+				navigate(from, { replace: true })
 				toast.success(`Welcome back, ${data.username || data.email}!`)
 			}
 		} catch (error) {

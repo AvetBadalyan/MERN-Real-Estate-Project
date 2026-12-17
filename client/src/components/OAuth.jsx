@@ -1,7 +1,7 @@
 import { GoogleAuthProvider, getAuth, signInWithPopup } from 'firebase/auth'
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { app } from '../firebase'
 import { signInSuccess } from '../redux/user/userSlice'
@@ -9,6 +9,7 @@ import { signInSuccess } from '../redux/user/userSlice'
 export default function OAuth() {
 	const dispatch = useDispatch()
 	const navigate = useNavigate()
+	const from = useLocation().state?.from || '/'
 	const [loading, setLoading] = useState(false)
 
 	const handleGoogleClick = async () => {
@@ -34,7 +35,7 @@ export default function OAuth() {
 			}
 			dispatch(signInSuccess(data))
 			toast.success('Successfully signed in with Google!')
-			navigate('/')
+			navigate(from, { replace: true })
 		} catch (error) {
 			console.error('Could not sign in with Google', error)
 			toast.error('Could not sign in with Google. Please try again later.')

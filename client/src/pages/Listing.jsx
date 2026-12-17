@@ -145,11 +145,11 @@ export default function Listing() {
 							)}
 						</a>
 						<div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-							<p className="w-full max-w-[200px] rounded-md bg-slate-800 p-1 text-center text-white">
+							<p className="w-full max-w-[12.5rem] rounded-md bg-slate-800 p-1 text-center text-white">
 								{listing.type === 'rent' ? 'For Rent' : 'For Sale'}
 							</p>
 							{listing.offer && (
-								<p className="w-full max-w-[200px] rounded-md bg-amber-800 p-1 text-center text-white">
+								<p className="w-full max-w-[12.5rem] rounded-md bg-amber-800 p-1 text-center text-white">
 									${+listing.regularPrice - +listing.discountPrice} OFF
 								</p>
 							)}
@@ -244,7 +244,7 @@ export default function Listing() {
 									}
 									setContact(true)
 								}}
-								className="rounded-lg bg-slate-700 p-3 uppercase text-white hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-500"
+								className="min-h-[2.75rem] rounded-lg bg-slate-700 px-4 py-3 uppercase text-white hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-500"
 							>
 								Contact seller
 							</button>

@@ -4,6 +4,7 @@ import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import Header from './components/Header'
 import PrivateRoute from './components/PrivateRoute'
+import NotFound from './pages/NotFound'
 
 // Route-level code splitting: each page (and its heavy deps like recharts and
 // swiper) loads on demand instead of inflating the initial bundle.
@@ -32,7 +33,7 @@ function PageFallback() {
 export default function App() {
 	return (
 		<BrowserRouter>
-			<div className="min-h-screen overflow-x-hidden bg-slate-100 dark:bg-slate-900">
+			<div className="min-h-dvh overflow-x-hidden bg-slate-100 dark:bg-slate-900">
 				<a
 					href="#main-content"
 					className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900 focus:shadow-lg"
@@ -62,6 +63,7 @@ export default function App() {
 									element={<ListingForm mode="update" />}
 								/>
 							</Route>
+							<Route path="*" element={<NotFound />} />
 						</Routes>
 					</Suspense>
 				</main>

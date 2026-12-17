@@ -130,7 +130,7 @@ export default function Compare() {
 								{compareList.map(listing => (
 									<th
 										key={listing._id}
-										className="max-w-[140px] px-4 py-3 text-left text-sm font-semibold text-slate-700 dark:text-slate-200"
+										className="max-w-[8.75rem] px-4 py-3 text-left text-sm font-semibold text-slate-700 dark:text-slate-200"
 									>
 										<span className="block truncate">{listing.name}</span>
 									</th>
