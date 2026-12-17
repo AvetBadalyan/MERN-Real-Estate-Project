@@ -2,6 +2,7 @@ import bcryptjs from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import User from '../models/user-model.js'
 import { errorHandler } from './../utils/error.js'
+import { EMAIL_REGEX } from '../utils/validation.js'
 
 const TOKEN_EXPIRY = '7d'
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000 // 7 days in ms
@@ -12,8 +13,6 @@ const getCookieOptions = () => ({
 	sameSite: 'strict',
 	maxAge: COOKIE_MAX_AGE,
 })
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export const signup = async (req, res, next) => {
 	const { username, email, password } = req.body
@@ -37,6 +36,10 @@ export const signup = async (req, res, next) => {
 		await newUser.save()
 		res.status(201).json('User created successfully')
 	} catch (error) {
+		// E11000 = MongoDB duplicate key; map to 409 instead of 500.
+		if (error.code === 11000) {
+			return next(errorHandler(409, 'Username or email already in use'))
+		}
 		next(error)
 	}
 }

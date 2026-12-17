@@ -87,7 +87,10 @@ app.use('/api', (_req, res) => {
 
 // Error handler
 app.use((err, _req, res, _next) => {
-	const statusCode = err.statusCode || 500
+	// Bad client input (schema validation / malformed values) is a 400, not a 500.
+	const isClientError =
+		err.name === 'ValidationError' || err.name === 'CastError'
+	const statusCode = err.statusCode || (isClientError ? 400 : 500)
 	// Don't leak internal error details for unexpected 500s in production.
 	const message =
 		isProduction && statusCode >= 500
